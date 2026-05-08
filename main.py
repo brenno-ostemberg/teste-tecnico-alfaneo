@@ -5,10 +5,6 @@ from fastapi.staticfiles import StaticFiles
 
 app = FastAPI(title="Upload de PDF")
 
-# Definindo atual de armazenamento do arquivo
-diretorio = "./uploads"
-os.makedirs(diretorio, exist_ok=True)
-
 # Modelos
 class RelatorioUpload(BaseModel):
     status_code: int
@@ -16,7 +12,7 @@ class RelatorioUpload(BaseModel):
 
 # Endpoints:
 @app.post("/upload")
-def armazena_arquivo(arquivo: UploadFile = File(...)):
+async def armazena_arquivo(arquivo: UploadFile = File(...)):
 
     # Validação se o arquivo existe:
     if not arquivo:
@@ -26,11 +22,16 @@ def armazena_arquivo(arquivo: UploadFile = File(...)):
     if arquivo.content_type != "application/pdf":
         raise HTTPException(status_code=400, detail="O arquivo enviado não é um PDF")
 
+    # Definindo atual de armazenamento do arquivo
+    diretorio = "./uploads"
+    os.makedirs(diretorio, exist_ok=True)
+
     # Salvar o arquivo em um diretório local
     try:
         local_arquivo = os.path.join(diretorio, arquivo.filename)
+        arquivo_pdf = await arquivo.read()
         with open(local_arquivo, "wb") as f:
-            f.write(arquivo.read())
+            f.write(arquivo_pdf)
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Ocorreu um erro ao salvar o arquivo no disco: {e}")
 
