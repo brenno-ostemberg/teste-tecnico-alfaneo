@@ -1,6 +1,7 @@
 import os
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from pydantic import BaseModel
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI(title="Upload de PDF")
 
@@ -37,3 +38,6 @@ def armazena_arquivo(arquivo: UploadFile = File(...)):
         status_code=200,
         caminho_do_arquivo=local_arquivo
     )
+
+# Configura o FastAPI para servir o arquivo index.html na raiz do projeto
+app.mount("/", StaticFiles(directory=".", html=True), name="static")
