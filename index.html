@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Upload de PDF</title>
+</head>
+
+<body>
+  <h2> Enviar Arquivo </h2>
+
+  <input type="file" id="myfile" accept=".pdf" />
+  <button onclick="enviarArquivo()">Upload File</button>
+
+  <p id="status"></p>
+
+  <script>
+    async function enviarArquivo() {
+      const input = document.getElementById("myfile");
+      const status = document.getElementById("status");
+
+      if (!input.files.length) {
+        status.textContent = "Selecione um arquivo PDF.";
+        return;
+      }
+
+      status.textContent = "Enviando...";
+
+      const formData = new FormData();
+      formData.append("arquivo", input.files[0]);
+
+      try {
+        const response = await fetch("/upload", {
+          method: "POST",
+          body: formData,
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          status.textContent = `Erro: ${data.detail}`;
+          return;
+        }
+
+        status.textContent = `Sucesso: ${data.arquivo}`;
+
+      } catch (e) {
+        status.textContent = "Erro ao conectar com o servidor.";
+      }
+    }
+  </script>
+
+</body>
+
+</html>
