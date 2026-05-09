@@ -7,7 +7,7 @@ from pydantic import BaseModel
 
 app = FastAPI(title="Upload de PDF")
 
-DIRETORIO_DE_UPLOAD = Path("./uploads")
+DIRETORIO_DE_UPLOAD = Path(__file__).parent / "uploads"
 DIRETORIO_DE_UPLOAD.mkdir(exist_ok=True)
 
 TAMANHO_LOTE = 1024 * 64
@@ -78,7 +78,7 @@ async def armazena_arquivo(arquivo: UploadFile = File(...)):
 
     return RelatorioUpload(
         status_code=200,
-        caminho_do_arquivo=caminho_do_arquivo
+        caminho_do_arquivo=str(caminho_do_arquivo)
     )
 
 @app.get("/arquivos/{nome_arquivo}")
