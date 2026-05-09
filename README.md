@@ -72,3 +72,11 @@ source ./venv/bin/activate
 pip install -r requirements.txt
 pytest -v
 ```
+
+## Melhorias para um ambiente de produção:
+
+- [ ] Adicionar um banco de dados para persistência de arquivos, ao invés de salvar em disco local
+- [ ] Adicionar validação e sanetização dos dados streamados
+- [ ] Implementar um sistema de rate limiting
+- [ ] Implementar um sistema de filas para processamento de arquivos grandes
+- [ ] Implementar um sistema de monitoramento e logs
