@@ -2,56 +2,42 @@
 <html lang="pt-BR">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Upload de PDF</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="/static/pdf.min.js"></script>
 </head>
 
 <body>
-  <h2> Enviar Arquivo </h2>
 
-  <input type="file" id="myfile" accept=".pdf" />
-  <button onclick="enviarArquivo()">Upload File</button>
+  <header class="header">
+    <p class="header-eyebrow">Teste Técnico — Alfaneo</p>
+    <h1>Upload de <span class="highlight">PDF</span></h1>
+    <p class="header-sub">// visualização progressiva com range requests</p>
+  </header>
 
-  <p id="status"></p>
+  <div class="card">
+    <p class="card-label">Selecionar arquivo</p>
+    <div class="upload-area">
+      <input type="file" id="myfile" accept=".pdf" />
+      <button onclick="enviarArquivo()">Enviar →</button>
+    </div>
+  </div>
 
-  <script>
-    async function enviarArquivo() {
-      const input = document.getElementById("myfile");
-      const status = document.getElementById("status");
+  <div class="card">
+    <p class="card-label">Status</p>
+    <p id="status">Aguardando arquivo...</p>
+  </div>
 
-      if (!input.files.length) {
-        status.textContent = "Selecione um arquivo PDF.";
-        return;
-      }
+  <div class="visualizador-header" id="visualizador-header">
+    <span id="visualizador-info">—</span>
+    <span>PDF.js · range requests</span>
+  </div>
 
-      status.textContent = "Enviando...";
+  <div id="visualizador"></div>
 
-      const formData = new FormData();
-      formData.append("arquivo", input.files[0]);
-
-      try {
-        const response = await fetch("/upload", {
-          method: "POST",
-          body: formData,
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          status.textContent = `Erro: ${data.detail}`;
-          return;
-        }
-
-        status.textContent = `Sucesso: ${data.arquivo}`;
-
-      } catch (e) {
-        status.textContent = "Erro ao conectar com o servidor.";
-      }
-    }
-  </script>
-
+  <script src="/static/app.js"></script>
 </body>
 
 </html>
