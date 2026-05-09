@@ -12,6 +12,8 @@ Este repositório contém a solução desenvolvida para o desafio técnico da va
 - [x] Resposta adequada para leitura parcial do arquivo (Status 206 - Partial Content)
 - [x] Suporte a arquivos grandes de forma eficiente
 
+Para mais detalhes sobre as funcionalidades e as decisões técnicas, acesso: [Documentacao/Decisoes-Tecnicas](docs/01-decisao-tecnica-arquivos-nome-arquivo.md)
+
 ## Como executar:
 
 ### Com Docker:
@@ -28,7 +30,7 @@ docker run -p 8000:8000 upload-pdf
 
 ### Com Python e PIP:
 
-1. Crie um ambiente virtual:
+1. Crie o ambiente virtual:
 ```bash
 python3 -m venv venv
 ```
@@ -49,3 +51,20 @@ uvicorn main:app --reload
 ```
 
 ## Testes:
+
+Para mais detalhes sobre os cenários e critérios de teste, acesso: [Documentacao/Cenarios-De-Testes/](docs/01-cenarios-de-testes-endpoints.md)
+
+### Como executar os testes:
+
+Com docker:
+```bash
+docker run upload-pdf pytest -v
+```
+
+Com Python e PIP:
+```bash
+python3 -m venv venv
+source ./venv/bin/activate
+pip install -r requirements.txt
+pytest -v
+```
