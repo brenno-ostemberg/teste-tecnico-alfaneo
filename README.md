@@ -28,6 +28,8 @@ docker build -t upload-pdf .
 docker run -p 8000:8000 upload-pdf
 ```
 
+3. Acesse o navegador na porta 8000: http://localhost:8000/
+
 ### Com Python e PIP:
 
 1. Crie o ambiente virtual:
@@ -49,6 +51,8 @@ pip install -r requirements.txt
 ```bash
 uvicorn main:app --reload
 ```
+
+5. Acesse o navegador na porta 8000: http://localhost:8000/
 
 ## Testes:
 
