@@ -4,6 +4,10 @@
 
 Este repositório contém a solução desenvolvida para o desafio técnico da vaga de Desenvolvedor Full Stack na Alfaneo.
 
+**Imagem do site:**
+
+![Imagem do site](/images/ImagemDoSite.png)
+
 ## Funcionalidades implementadas:
 
 - [x] Endpoint de upload de arquivos PDF com validação de tipo
