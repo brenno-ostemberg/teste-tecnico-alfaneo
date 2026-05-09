@@ -1,15 +1,16 @@
 pdfjsLib.GlobalWorkerOptions.workerSrc = "/static/pdf.worker.min.js";
 
+//  Upload
 async function enviarArquivo() {
     const input = document.getElementById("myfile");
     const status = document.getElementById("status");
 
     if (!input.files.length) {
-        status.textContent = "Selecione um arquivo PDF.";
+        setStatus("Selecione um arquivo PDF.", "erro");
         return;
     }
 
-    status.textContent = "Enviando...";
+    setStatus("Enviando...", "enviando");
     limparVisualizador();
 
     const formData = new FormData();
@@ -24,31 +25,32 @@ async function enviarArquivo() {
         const data = await response.json();
 
         if (!response.ok) {
-            status.textContent = `Erro: ${data.detail}`;
+            setStatus(`Erro: ${data.detail}`, "erro");
             return;
         }
 
-        status.textContent = `Sucesso: ${data.caminho_do_arquivo}`;
+        setStatus(`Arquivo enviado — renderizando...`, "enviando");
 
         const nomeArquivo = data.caminho_do_arquivo.split("/").pop();
         await renderizarPdf(nomeArquivo);
 
     } catch (e) {
-        status.textContent = "Erro ao conectar com o servidor.";
+        setStatus("Erro ao conectar com o servidor.", "erro");
     }
 }
 
+//  Renderização
 async function renderizarPdf(nomeArquivo) {
-    const status = document.getElementById("status");
-    const visualizador = document.getElementById("visualizador");
     const urlPdf = `/arquivos/${nomeArquivo}`;
 
     try {
         const pdfDoc = await pdfjsLib.getDocument(urlPdf).promise;
+        const total = pdfDoc.numPages;
 
-        status.textContent += ` — ${pdfDoc.numPages} página(s)`;
+        setStatus(`✓ ${nomeArquivo}`, "sucesso");
+        mostrarHeaderVisualizador(`${nomeArquivo} — ${total} página(s)`);
 
-        for (let numeroPagina = 1; numeroPagina <= pdfDoc.numPages; numeroPagina++) {
+        for (let numeroPagina = 1; numeroPagina <= total; numeroPagina++) {
             const pagina = await pdfDoc.getPage(numeroPagina);
             const viewport = pagina.getViewport({ scale: 1.5 });
 
@@ -56,7 +58,9 @@ async function renderizarPdf(nomeArquivo) {
             canvas.className = "pagina-pdf";
             canvas.width = viewport.width;
             canvas.height = viewport.height;
-            visualizador.appendChild(canvas);
+            canvas.style.animationDelay = `${(numeroPagina - 1) * 60}ms`;
+
+            document.getElementById("visualizador").appendChild(canvas);
 
             await pagina.render({
                 canvasContext: canvas.getContext("2d"),
@@ -65,10 +69,24 @@ async function renderizarPdf(nomeArquivo) {
         }
 
     } catch (e) {
-        status.textContent = `Erro ao renderizar o PDF: ${e.message}`;
+        setStatus(`Erro ao renderizar o PDF: ${e.message}`, "erro");
     }
+}
+
+//  Utilitários
+function setStatus(mensagem, tipo = "") {
+    const el = document.getElementById("status");
+    el.textContent = mensagem;
+    el.className = tipo;
+}
+
+function mostrarHeaderVisualizador(info) {
+    const header = document.getElementById("visualizador-header");
+    document.getElementById("visualizador-info").textContent = info;
+    header.classList.add("visivel");
 }
 
 function limparVisualizador() {
     document.getElementById("visualizador").innerHTML = "";
+    document.getElementById("visualizador-header").classList.remove("visivel");
 }
