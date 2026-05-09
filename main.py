@@ -1,7 +1,9 @@
-from fastapi import FastAPI, UploadFile, File, HTTPException
-from pydantic import BaseModel
+import re
+from fastapi import FastAPI, UploadFile, File, HTTPException, Request
+from fastapi.responses import StreamingResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
+from pydantic import BaseModel
 
 app = FastAPI(title="Upload de PDF")
 
@@ -100,7 +102,6 @@ def ler_arquivo_pdf(nome_arquivo: str, request: Request):
 
     # Passo 6: Parse e validação do range
     inicio, fim = _parsear_range(range_header, tamanho_total)
-    bytes_solicitados = fim - inicio + 1
 
     # Passo 7: Tamanho do pedaço do pdf que será retornado:
     tamanho_do_pedaco = fim - inicio + 1
